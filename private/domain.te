@@ -1638,6 +1638,9 @@ full_treble_only(`
     # TODO(b/110891300): remove this exception
     -incidentd
     -ax_diagnostics
+    # PowerInsight reads /sys/class/power_supply for current, charge and
+    # cycle data that the health HAL does not expose.
+    -system_server
   } sysfs_batteryinfo:file { open read };
 ')
 
